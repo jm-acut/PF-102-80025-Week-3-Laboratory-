@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Interactive Navbar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div class="container" id="container">
+
+ 
+    <div class="hamburger" id="hamburger">☰</div>
+
+   
+    <nav class="sidebar" id="sidebar">
+        <div class="logo">🍔CodeStack</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-link">HOME</a></li>
+            <li><a href="#about" class="nav-link">ABOUT</a></li>
+            <li><a href="#services" class="nav-link">SERVICES</a></li>
+            <li><a href="#contact" class="nav-link">CONTACT</a></li>
+        </ul>
+    </nav>
+
+   
+    <div class="content">
+        <h1>Ayoo Wassup</h1>
+        <p>This is a responsive navbar demonstration with event-driven programming.</p>
+        <div class="notification" id="notification"></div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+ //Reflection:
+  State was managed by tracking two variables in script.js: `isMenuOpen` for the sidebar
+  visibility and `activeLink` for the currently highlighted navigation item. Clicking the
+  hamburger toggles the first, and clicking any link updates the second while also
+  toggling the sidebar closed.
+
+  Asynchronous behavior appears when a link is clicked: the page shows "Loading page..."
+  immediately, then uses setTimeout with a 2seconds delay to change the message to
+  "Page Loaded!" demonstrating the event loop and callbacks.
+
+  Event bubbling is demonstrated by placing click listeners on both the links and the
+  parent container. Clicking a link triggers its own listener first and then bubbles up,
+  causing the container listener to execute as well.
